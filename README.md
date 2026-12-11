@@ -34,7 +34,6 @@ Every phase is documented with what I built, what I learned, and what broke.
 - Understanding the relationship between Linux system configuration and user management, interpreting account attributes and distinguishing betwwen privileged system accounts and service accounts.
 
 ### Lab 4 - Users, groups and sudo
-### Lab 4 - Users, groups and sudo
 
 **Goal:** understand access control and least privilege on Linux.
 
@@ -88,3 +87,21 @@ Every phase is documented with what I built, what I learned, and what broke.
   - Fix: found it with `ps -u devtest`, exited the session (or used
     `sudo kill <PID>`; `kill -9` only as a last resort), then reran `userdel`.
   - Lesson: a user can't be deleted while they have running processes.
+
+  ### Lab 5 - Processes
+
+| Command | Purpose |
+|---|---|
+| `ps aux` / `ps -ef --forest` | List processes / show parent-child tree |
+| `command &` | Run a command in the background |
+| `jobs` | List background jobs of the current shell |
+| `top` | Live view of CPU and memory usage |
+| `kill <PID>` | Send SIGTERM (graceful stop) |
+| `kill -9 <PID>` | Send SIGKILL (forced stop, no cleanup) |
+| `pgrep` / `pkill` | Find or kill processes by name |
+
+**Learned:**
+- `&` runs a job in the background
+- SIGTERM lets a program clean up; SIGKILL cannot be caught, so use it last
+- Every process has a parent (PPID); a user can't be deleted while their processes run
+- Security: investigate unknown high-CPU processes (`ps -fp`, `/proc/<PID>/exe`, `ss -tulpn`)
